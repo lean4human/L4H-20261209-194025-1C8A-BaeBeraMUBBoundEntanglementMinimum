@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $r\\ge 2$ and set $d=2^r$.",
+      "id": "dimensions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r →\n    IsLeast {m : ℕ | BaeBeraMUB.DetectingSize (2 ^ r) m} (2 ^ (r - 1) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Say a positive integer $m$ is a detecting size if there exist a family $\\mathcal M_m$ of $m$ pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$ with the computational basis first",
+      "id": "eligible-family",
+      "lean_fragment": "def BaeBeraMUB.DetectingSize (d m : ℕ) : Prop :=\n  0 < m ∧ ∃ U : Fin m → Matrix (Fin d) (Fin d) ℂ,\n    BaeBeraMUB.IsMUBFamily U ∧ ∃ s : Fin d, BaeBeraMUB.DetectsBoundEntanglement U s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $u_{\\alpha i}$ for vector $i$ in basis $\\alpha$, with $u_{0i}=e_i$. Mutual unbiasedness means $|\\langle u_{\\alpha i},u_{\\beta j}\\rangle|^2=1/d$ for all $\\alpha\\ne\\beta$ and $i,j$.",
+      "id": "unbiased-bases",
+      "lean_fragment": "def BaeBeraMUB.IsMUBFamily {d m : ℕ} (U : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ α, U α ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n  (∀ hm : 0 < m, U ⟨0, hm⟩ = 1) ∧\n  (∀ α β, α ≠ β → ∀ i j, ‖((U α)ᴴ * U β) i j‖ ^ 2 = 1 / (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a shift $s\\in\\mathbb Z/d\\mathbb Z$",
+      "id": "modular-shift",
+      "lean_fragment": "∃ s : Fin d, BaeBeraMUB.DetectsBoundEntanglement U s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nW^\\Gamma(\\mathcal M_m,s)=\\frac{d+m-1}{d} I_{d^2}\n-\\sum_{\\ell=0}^{d-1} E_{\\ell\\ell}\\otimes E_{\\ell+s,\\ell+s}\n-\\sum_{\\alpha=1}^{m-1}\\sum_{i=0}^{d-1} P_{\\alpha i}\\otimes \\overline{P_{\\alpha i}}.\n$$",
+      "id": "shifted-witness",
+      "lean_fragment": "noncomputable def BaeBeraMUB.witnessGamma {d m : ℕ}\n    (U : Fin m → Matrix (Fin d) (Fin d) ℂ) (s : Fin d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  (((d : ℂ) + (m : ℂ) - 1) / (d : ℂ)) • 1 -\n    (∑ l : Fin d, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -\n    ∑ α ∈ (Finset.univ : Finset (Fin m)).filter (fun α => α.val ≠ 0),\n      ∑ i : Fin d,\n        Matrix.kronecker (Matrix.vecMulVec (fun x => U α x i) (star (fun x => U α x i)))\n          ((Matrix.vecMulVec (fun x => U α x i) (star (fun x => U α x i))).map (star : ℂ → ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix satisfies $\\rho\\succeq 0$ and $\\operatorname{Tr}(\\rho)=1$. The partial transpose $\\Gamma$ acts on the second subsystem, so $(\\rho^\\Gamma)_{(x,y),(x',y')}=\\rho_{(x,y'),(x',y)}$.",
+      "id": "density-and-transpose",
+      "lean_fragment": "def BaeBeraMUB.partialTransposeB {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho^\\Gamma\\succeq 0,\\qquad\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_m,s)\\rho\\bigr)<0.\n$$",
+      "id": "detection",
+      "lean_fragment": "  ∃ ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧ (BaeBeraMUB.partialTransposeB ρ).PosSemidef ∧\n      (Matrix.trace (BaeBeraMUB.witnessGamma U s * ρ)).re < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $r$ the least detecting size is $d/2+1=2^{r-1}+1$? This asserts detection at that size and excludes detection with every smaller positive size.",
+      "id": "exact-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r →\n    IsLeast {m : ℕ | BaeBeraMUB.DetectingSize (2 ^ r) m} (2 ^ (r - 1) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6bfc283105461b2c7959ce469f97b7e7fe47413f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target spells out the witness and the PPT detection criterion and uses IsLeast to require both attainment and a lower bound at the stated value.",
+      "credit": "Bae, Bera, Chruściński, Hiesmayr and McNulty posed Conjecture 1 and gave dimension-four examples. The pinned TrureTuring result supplies the later dimension-eight counterexample to necessity.",
+      "motivation": "The minimum counts the number of measurement bases needed for the shifted witness to detect some PPT entangled state in a given local dimension.",
+      "statement": "Fix an integer $r\\ge 2$ and set $d=2^r$. Say a positive integer $m$ is a detecting size if there exist a family $\\mathcal M_m$ of $m$ pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$ with the computational basis first, a shift $s\\in\\mathbb Z/d\\mathbb Z$, and a density matrix $\\rho$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that\n$$\n\\rho^\\Gamma\\succeq 0,\\qquad\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_m,s)\\rho\\bigr)<0.\n$$\nHere $W^\\Gamma$ is the paper’s shifted witness given below. Is it true that for every such $r$ the least detecting size is $d/2+1=2^{r-1}+1$? This asserts detection at that size and excludes detection with every smaller positive size.",
+      "title": "Bae, Bera, Chruściński, Hiesmayr and McNulty’s Conjecture 1 on the minimum number of mutually unbiased bases for bound entanglement detection"
+    },
+    "zh": {
+      "contribution": "Lean 展开论文的见证算符和 PPT 检测条件，以 IsLeast 同时表达猜想值可达到、且是全部可检测组数的下界。",
+      "credit": "Bae、Bera、Chruściński、Hiesmayr 和 McNulty 提出猜想 1，并给出四维检测例。固定版本的 TrureTuring 反例用八维四组基否证必要性。",
+      "motivation": "最小组数衡量在指定局部维数中，论文的移位见证算符检测到某个 PPT 纠缠态所需的测量基数。",
+      "statement": "固定整数 $r\\ge 2$ 并令 $d=2^r$。若存在由 $\\mathbb C^d$ 中 $m$ 组两两相互无偏的标准正交基组成的族 $\\mathcal M_m$（首组为计算基）、一个移位 $s\\in\\mathbb Z/d\\mathbb Z$ 以及 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的一个密度矩阵 $\\rho$，使得\n$$\n\\rho^\\Gamma\\succeq 0,\\qquad\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_m,s)\\rho\\bigr)<0,\n$$\n则称正整数 $m$ 能实现检测。这里 $W^\\Gamma$ 是下文所定义的论文中的移位纠缠见证算符。对每个这样的 $r$，能实现检测的最小 $m$ 是否都等于 $d/2+1=2^{r-1}+1$？具体而言，猜想断言这个组数可以实现检测，且每个更小的正整数组数均无法实现检测。",
+      "title": "Bae、Bera、Chruściński、Hiesmayr 和 McNulty 的猜想 1：检测束缚纠缠所需的相互无偏基的最少组数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194025-1C8A-BaeBeraMUBBoundEntanglementMinimum",
+  "review_scope": {
+    "boundary_cases": "The exponent starts at two, the empty family is excluded, and vanishing trace expectation does not count as detection. The first basis is singled out by the zero index.",
+    "correspondence": {
+      "conclusion": "The proposed size 2^(r−1)+1 must give detection and lower-bound all detecting sizes in that dimension. Detection entails a strictly negative real trace.",
+      "correspondence": "The eight clauses bind exact substrings of the frozen manuscript and target, including the existential detection definition that enters both sides of IsLeast.",
+      "definitions": "Columns encode orthonormal bases and their squared overlaps. The second-factor partial transpose and both terms subtracted from the rescaled identity implement the paper’s witness.",
+      "hypotheses": "The exponent is at least two, the family is positive in size and begins with the computational basis, and detection uses a modular shift and a PPT density matrix.",
+      "reviewer": "site-review-wq7Zx_jdVRGsI7o1gqwn0MNwQYEx-LwFPQhjwsu1KCQ",
+      "scope": "The fixed proposition is Conjecture 1 for the specified shifted witness family. The general optimum in other dimensions and the question about every dimension-four triple are separate source questions.",
+      "source_statement": "Section VIII, Conjecture 1, p. 8 gives the exact least detecting size at each power-of-two dimension with exponent greater than one. Section II, p. 3 defines the witness."
+    },
+    "dependencies": "Mathlib defines the relevant matrix operations and IsLeast. The separate interpretation of a negative expectation as entanglement uses the source’s separable-state bound in §II, Eq. (3).",
+    "domains": "Natural exponents and positive natural sizes index complex local matrices. Both factors have dimension 2^r and a modular shift is represented by Fin (2^r).",
+    "nonvacuity": "The IsLeast membership condition demands an actual detection instance, and the paper’s dimension-four examples provide one. The four-basis certificate supplies a genuine detecting size at dimension eight.",
+    "preparer": "site-publication-6bfc283105461b2c7959ce469f97b7e7fe47413f",
+    "reviewer": "site-review-wq7Zx_jdVRGsI7o1gqwn0MNwQYEx-LwFPQhjwsu1KCQ",
+    "source_sha256": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde",
+    "target_digest": "6a47574b4b785f70118d04d535c660f038408e6519e91cdbc7b659ff6c6cf897"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joonwoo Bae",
+      "Anindita Bera",
+      "Dariusz Chruściński",
+      "Beatrix C. Hiesmayr",
+      "Daniel McNulty"
+    ],
+    "locator": "arXiv:2108.01109v2, §VIII, Conjecture 1 and the preceding sentence specifying the witness, printed and PDF p. 8.",
+    "path": "README.md",
+    "prior_credit": "The five authors pose the exact minimum as Conjecture 1 and exhibit detecting triples in dimension four. Theorem 1 gives a sufficient condition for m > d/2 + 1 under its shift hypotheses. At the pinned revision, TrureTuring’s FourMUBBoundEntanglementRefutation.result uses four bases in dimension eight at shift one and a PPT density matrix of witness expectation −14/563. The same certificate violates the lower-bound part of the conjectured minimum of five.",
+    "revision": "6bfc283105461b2c7959ce469f97b7e7fe47413f",
+    "sha256": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde"
+  },
+  "source_digest": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde",
+  "sources": {
+    "README.md": {
+      "sha256": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\n/-- Columns are basis vectors and the first basis is computational. -/\ndef BaeBeraMUB.IsMUBFamily {d m : ℕ} (U : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ α, U α ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n  (∀ hm : 0 < m, U ⟨0, hm⟩ = 1) ∧\n  (∀ α β, α ≠ β → ∀ i j, ‖((U α)ᴴ * U β) i j‖ ^ 2 = 1 / (d : ℝ))\n\n/-- Partial transposition in the second factor in the computational basis. -/\ndef BaeBeraMUB.partialTransposeB {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)\n\n/-- The source witness of Eq. (4) after partial transposition. -/\nnoncomputable def BaeBeraMUB.witnessGamma {d m : ℕ}\n    (U : Fin m → Matrix (Fin d) (Fin d) ℂ) (s : Fin d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  (((d : ℂ) + (m : ℂ) - 1) / (d : ℂ)) • 1 -\n    (∑ l : Fin d, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -\n    ∑ α ∈ (Finset.univ : Finset (Fin m)).filter (fun α => α.val ≠ 0),\n      ∑ i : Fin d,\n        Matrix.kronecker (Matrix.vecMulVec (fun x => U α x i) (star (fun x => U α x i)))\n          ((Matrix.vecMulVec (fun x => U α x i) (star (fun x => U α x i))).map (star : ℂ → ℂ))\n\n/-- A PPT density matrix gives a strictly negative witness expectation. -/\ndef BaeBeraMUB.DetectsBoundEntanglement {d m : ℕ}\n    (U : Fin m → Matrix (Fin d) (Fin d) ℂ) (s : Fin d) : Prop :=\n  ∃ ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n    (ρ.PosSemidef ∧ ρ.trace = 1) ∧ (BaeBeraMUB.partialTransposeB ρ).PosSemidef ∧\n      (Matrix.trace (BaeBeraMUB.witnessGamma U s * ρ)).re < 0\n\n/-- The size of a family eligible for the witness and detecting at some modular shift. -/\ndef BaeBeraMUB.DetectingSize (d m : ℕ) : Prop :=\n  0 < m ∧ ∃ U : Fin m → Matrix (Fin d) (Fin d) ℂ,\n    BaeBeraMUB.IsMUBFamily U ∧ ∃ s : Fin d, BaeBeraMUB.DetectsBoundEntanglement U s\n\n/-- Section VIII, Conjecture 1, including attainment of the proposed minimum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r →\n    IsLeast {m : ℕ | BaeBeraMUB.DetectingSize (2 ^ r) m} (2 ^ (r - 1) + 1)\n",
+    "state": "preparing",
+    "target_digest": "6a47574b4b785f70118d04d535c660f038408e6519e91cdbc7b659ff6c6cf897"
+  },
+  "target_id": "proposition"
+}
