@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194025-1C8A-BaeBeraMUBBoundEntanglementMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $r\\ge 2$ and set $d=2^r$. Say a positive integer $m$ is a detecting size if there exist a family $\\mathcal M_m$ of $m$ pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$ with the computational basis first, a shift $s\\in\\mathbb Z/d\\mathbb Z$, and a density matrix $\\rho$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that\n$$\n\\rho^\\Gamma\\succeq 0,\\qquad\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_m,s)\\rho\\bigr)<0.\n$$\nHere $W^\\Gamma$ is the paper’s shifted witness given below. Is it true that for every such $r$ the least detecting size is $d/2+1=2^{r-1}+1$? This asserts detection at that size and excludes detection with every smaller positive size.",
+          "title": "Bae, Bera, Chruściński, Hiesmayr and McNulty’s Conjecture 1 on the minimum number of mutually unbiased bases for bound entanglement detection",
+          "value": "The least detecting size measures how many bases are needed by the shifted witness to detect some PPT entangled state. The proposed value would put the optimum exactly at the boundary below the paper’s general sufficient condition."
+        },
+        "zh": {
+          "statement": "固定整数 $r\\ge 2$ 并令 $d=2^r$。若存在由 $\\mathbb C^d$ 中 $m$ 组两两相互无偏的标准正交基组成的族 $\\mathcal M_m$（首组为计算基）、一个移位 $s\\in\\mathbb Z/d\\mathbb Z$ 以及 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的一个密度矩阵 $\\rho$，使得\n$$\n\\rho^\\Gamma\\succeq 0,\\qquad\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_m,s)\\rho\\bigr)<0,\n$$\n则称正整数 $m$ 能实现检测。这里 $W^\\Gamma$ 是下文所定义的论文中的移位纠缠见证算符。对每个这样的 $r$，能实现检测的最小 $m$ 是否都等于 $d/2+1=2^{r-1}+1$？具体而言，猜想断言这个组数可以实现检测，且每个更小的正整数组数均无法实现检测。",
+          "title": "Bae、Bera、Chruściński、Hiesmayr 和 McNulty 的猜想 1：检测束缚纠缠所需的相互无偏基的最少组数",
+          "value": "能实现检测的最小组数衡量移位见证算符检测到某个 PPT 纠缠态所需的测量基数。猜想给出的值恰好位于论文一般充分条件的边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joonwoo Bae",
+          "Anindita Bera",
+          "Dariusz Chruściński",
+          "Beatrix C. Hiesmayr",
+          "Daniel McNulty"
+        ],
+        "locator": "arXiv:2108.01109v2, §VIII, Conjecture 1 and the preceding sentence specifying the witness, printed and PDF p. 8.",
+        "path": "README.md",
+        "prior_credit": "The five authors pose the exact minimum as Conjecture 1 and exhibit detecting triples in dimension four. Theorem 1 gives a sufficient condition for m > d/2 + 1 under its shift hypotheses. At the pinned revision, TrureTuring’s FourMUBBoundEntanglementRefutation.result uses four bases in dimension eight at shift one and a PPT density matrix of witness expectation −14/563. The same certificate violates the lower-bound part of the conjectured minimum of five.",
+        "revision": "6bfc283105461b2c7959ce469f97b7e7fe47413f",
+        "sha256": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde"
+      },
+      "state": "preparing",
+      "target_digest": "6a47574b4b785f70118d04d535c660f038408e6519e91cdbc7b659ff6c6cf897"
+    }
+  }
 }
