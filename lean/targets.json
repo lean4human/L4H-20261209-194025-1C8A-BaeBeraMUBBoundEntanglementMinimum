@@ -24,6 +24,30 @@
           "value": "能实现检测的最小组数衡量移位见证算符检测到某个 PPT 纠缠态所需的测量基数。猜想给出的值恰好位于论文一般充分条件的边界。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent starts at two, the empty family is excluded, and vanishing trace expectation does not count as detection. The first basis is singled out by the zero index.",
+        "correspondence": {
+          "conclusion": "The proposed size 2^(r−1)+1 must give detection and lower-bound all detecting sizes in that dimension. Detection entails a strictly negative real trace.",
+          "correspondence": "The eight clauses bind exact substrings of the frozen manuscript and target, including the existential detection definition that enters both sides of IsLeast.",
+          "definitions": "Columns encode orthonormal bases and their squared overlaps. The second-factor partial transpose and both terms subtracted from the rescaled identity implement the paper’s witness.",
+          "hypotheses": "The exponent is at least two, the family is positive in size and begins with the computational basis, and detection uses a modular shift and a PPT density matrix.",
+          "reviewer": "site-review-wq7Zx_jdVRGsI7o1gqwn0MNwQYEx-LwFPQhjwsu1KCQ",
+          "scope": "The fixed proposition is Conjecture 1 for the specified shifted witness family. The general optimum in other dimensions and the question about every dimension-four triple are separate source questions.",
+          "source_statement": "Section VIII, Conjecture 1, p. 8 gives the exact least detecting size at each power-of-two dimension with exponent greater than one. Section II, p. 3 defines the witness."
+        },
+        "dependencies": "Mathlib defines the relevant matrix operations and IsLeast. The separate interpretation of a negative expectation as entanglement uses the source’s separable-state bound in §II, Eq. (3).",
+        "domains": "Natural exponents and positive natural sizes index complex local matrices. Both factors have dimension 2^r and a modular shift is represented by Fin (2^r).",
+        "evidence": {
+          "audit_sha256": "89963880fbb0fe696043b2556e40a1410b33707bd0487862e944a3666a74bc79",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b96a1fd7f5287127c17715876faca38ecd0b94233b7016c7b6f4d74394ec270b"
+        },
+        "nonvacuity": "The IsLeast membership condition demands an actual detection instance, and the paper’s dimension-four examples provide one. The four-basis certificate supplies a genuine detecting size at dimension eight.",
+        "preparer": "site-publication-6bfc283105461b2c7959ce469f97b7e7fe47413f",
+        "reviewer": "site-review-wq7Zx_jdVRGsI7o1gqwn0MNwQYEx-LwFPQhjwsu1KCQ",
+        "source_sha256": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde",
+        "target_digest": "6a47574b4b785f70118d04d535c660f038408e6519e91cdbc7b659ff6c6cf897"
+      },
       "source": {
         "authors": [
           "Joonwoo Bae",
@@ -38,7 +62,7 @@
         "revision": "6bfc283105461b2c7959ce469f97b7e7fe47413f",
         "sha256": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a47574b4b785f70118d04d535c660f038408e6519e91cdbc7b659ff6c6cf897"
     }
   }

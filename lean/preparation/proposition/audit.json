@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admitted exponent is r = 2, giving local dimension four. Dimensions one and two fall outside the conjecture.",
+      "clause": "dimensions",
+      "conclusion": "At each admitted exponent the same detecting-size predicate is tested in local dimension 2^r.",
+      "definitions": "Both local matrix coordinates have size d = 2^r, and pair indexing describes the tensor product of those local spaces.",
+      "dependencies": "The natural exponent is carried into every matrix index through DetectingSize. Its positivity also gives a nonzero denominator d.",
+      "hypotheses": "The paper assumes an integer exponent r > 1, so its admitted exponents are exactly the natural numbers with 2 ≤ r.",
+      "nonvacuity": "The exponent range contains r = 2 and every larger natural number, and each resulting dimension is positive.",
+      "quantifiers": "The outer universal quantifier ranges over natural exponents r, with the guard 2 ≤ r on each instance.",
+      "scope_and_credit": "The exponent and its range come from the five authors’ Conjecture 1 in §VIII, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the positivity conjunct fails. At m = 1 the single basis must be computational and the mutual unbiasedness conditions have no distinct pair.",
+      "clause": "eligible-family",
+      "conclusion": "A positive size belongs to the set precisely when an eligible family at that size detects a PPT state at some modular shift.",
+      "definitions": "The witness family consists of m basis matrices on the same complex local space, indexed so that computational basis B₀ comes first.",
+      "dependencies": "IsMUBFamily supplies the basis constraints, while DetectsBoundEntanglement supplies the state at the family and shift selected here.",
+      "hypotheses": "The predicate requires 0 < m and applies IsMUBFamily to all entries of the family before using any detection certificate.",
+      "nonvacuity": "The family of size one using the computational basis meets the basis conditions. DetectingSize additionally needs the state and strict trace certificate.",
+      "quantifiers": "For a proposed size m the target existentially quantifies one family indexed by Fin m, then one shift for that family.",
+      "scope_and_credit": "The family and first-basis convention are from §II, p. 3. The quantification over families is for the existential minimum in §VIII.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal basis indices are excluded from the reciprocal condition. In a singleton family only unitarity and the computational basis constraint apply.",
+      "clause": "unbiased-bases",
+      "conclusion": "Together these clauses encode a family of pairwise mutually unbiased orthonormal bases with the chosen computational basis first.",
+      "definitions": "A unitary matrix has orthonormal columns, and an entry of (U α)ᴴ * U β is the inner product in the projected overlap formula.",
+      "dependencies": "The formal condition uses the unitary group and conjugate transpose for columns. DetectingSize supplies the positive family size for the zeroth index.",
+      "hypotheses": "The first matrix is the identity, and the squared complex norm of each distinct-basis overlap equals the real reciprocal of d.",
+      "nonvacuity": "The identity satisfies the singleton basis conditions. The fixed upper-level counterexample also certifies a family with four bases and actual distinct pairs.",
+      "quantifiers": "The condition tests every basis for unitarity, every pair of distinct bases and every pair of their column indices.",
+      "scope_and_credit": "The squared overlap definition is in §I, p. 2, and §II, p. 3, chooses the canonical first basis for the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a well-defined residue and is considered in §III. The hypotheses s > 0 and 2s ≠ d are part of Theorem 1 in §V.",
+      "clause": "modular-shift",
+      "conclusion": "A shift contributes to detection only when the associated witness has a strictly negative expectation on a PPT density matrix.",
+      "definitions": "Fin d represents the residues modulo d, and l + s in the diagonal witness term uses the addition on those residues.",
+      "dependencies": "The shift enters the pair index only in the computational-basis summand, and DetectsBoundEntanglement uses that shifted operator.",
+      "hypotheses": "At every admitted exponent d is positive. The witness definition and the conjecture use the modular shift convention in §II.",
+      "nonvacuity": "The allowed dimensions contain the representatives zero and one. The certified dimension-eight example uses the representative one.",
+      "quantifiers": "For each eligible family, detecting size asks for some shift s from the full residue system, followed by a state for that shift.",
+      "scope_and_credit": "Modular addition is specified in §II, p. 3. The sufficient-condition guard in §V is scoped to that theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the noncomputational sum is empty. The first term remains well-defined, and the shift stays within the finite local index.",
+      "clause": "shifted-witness",
+      "conclusion": "The operator subtracts both sums from the identity term, with entrywise conjugation on the second factor of each noncomputational tensor projector.",
+      "definitions": "The scalar multiple of the identity is (d+m−1)/d, and a shifted computational projection is the diagonal matrix unit at (l,l+s).",
+      "dependencies": "For a Hermitian projector the ordinary transpose equals entrywise complex conjugation. This gives the Kronecker product in lines 26 and 27.",
+      "hypotheses": "The first basis is the computational one, so its projections are unchanged by transposition and the other rank-one projections are Hermitian.",
+      "nonvacuity": "The witness definition gives a matrix for each admitted family and shift, including the four-basis family at d = 8 used in the cited certificate.",
+      "quantifiers": "The shift term sums over all d computational indices. The remaining term sums over each nonzero basis index and every column of that basis.",
+      "scope_and_credit": "The witness is the partial transpose of Eq. (4) in §II, p. 3, using the paper’s displayed expression for the partial transpose of B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two positivity conditions are semidefinite, allowing zero eigenvalues. Normalization by trace one excludes the zero matrix.",
+      "clause": "density-and-transpose",
+      "conclusion": "The paired matrix indices implement the second-subsystem transpose and the positivity condition on that resulting matrix.",
+      "definitions": "A density matrix is positive semidefinite with trace one. The entry formula swaps the second row and column coordinates.",
+      "dependencies": "The matrix trace and positive semidefiniteness predicates come from Mathlib, and partialTransposeB supplies the row and column reindexing.",
+      "hypotheses": "The individual local coordinates come from the same computational basis on both factors. PosSemidef is applied to the state and its partial transpose.",
+      "nonvacuity": "The normalized identity gives a trace-one PPT state in each admitted dimension. Passing detection then still requires strict negativity.",
+      "quantifiers": "The state conditions apply to the single existentially selected bipartite matrix and to its partial transpose under the same choice.",
+      "scope_and_credit": "The PPT condition is the paper’s entanglement setting in §I, p. 1, with the second-factor convention in §II and the explicit expansion in §V, Eq. (26).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An expectation of zero fails the comparison. A matrix with a negative expectation that fails either positivity test is outside the detection predicate.",
+      "clause": "detection",
+      "conclusion": "The trace comparison is strictly less than zero. The nonnegative separable-state bound in Eq. (3) gives the entanglement interpretation.",
+      "definitions": "The expectation is the real part of the trace of the matrix product W^Γ ρ. For Hermitian factors this trace is real.",
+      "dependencies": "The formal predicate uses the explicit source witness and matrix operations. The interpretation as entanglement uses the paper’s separate bound.",
+      "hypotheses": "The state has trace one, is positive semidefinite and has positive semidefinite second-factor transpose in the same computational basis.",
+      "nonvacuity": "The pinned certificate gives a trace-one PPT state with expectation −14/563 for the four-basis witness in local dimension eight.",
+      "quantifiers": "For the selected family and modular shift there must exist a single state satisfying the two positivity conditions, normalization and strict negativity.",
+      "scope_and_credit": "The negative-expectation criterion is Eq. (1); Eq. (3) gives the bound for the partial-transposed operator underlying Eq. (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty detecting set fails the membership part. At r = 2 the proposed size is three, and at r = 3 it is five.",
+      "clause": "exact-minimum",
+      "conclusion": "The result is the full minimum equality through attainment at the named number and exclusion of detection at every smaller positive number.",
+      "definitions": "IsLeast combines membership of the proposed value with a lower bound. For d = 2^r, the paper’s d/2 + 1 equals 2^(r−1) + 1.",
+      "dependencies": "The definition of IsLeast on natural numbers supplies both obligations. Natural subtraction in r−1 has the intended integer meaning under 2 ≤ r.",
+      "hypotheses": "DetectingSize builds in positive m and the family, shift and state conditions, so the same admissible set is used for both obligations.",
+      "nonvacuity": "The paper exhibits attainment at size three for d = 4. The recorded four-basis example at d = 8 makes the proposed lower bound fail there.",
+      "quantifiers": "For every natural r with 2 ≤ r, the specified number must belong to the detecting set and be at most every member of that set.",
+      "scope_and_credit": "This is Bae, Bera, Chruściński, Hiesmayr and McNulty’s Conjecture 1. The fixed TrureTuring certificate addresses its necessity direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b96a1fd7f5287127c17715876faca38ecd0b94233b7016c7b6f4d74394ec270b",
+  "repository": "lean4human/L4H-20261209-194025-1C8A-BaeBeraMUBBoundEntanglementMinimum",
+  "reviewer_operation": "site-review-wq7Zx_jdVRGsI7o1gqwn0MNwQYEx-LwFPQhjwsu1KCQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and the Lean file agree with Conjecture 1 in §VIII and its witness from §II. The clauses cover the dimension, family eligibility, unbiasedness, modular shift, witness, density and transpose, strict PPT detection, and both parts of the exact minimum. Equation (3) supplies the physical interpretation of the detection predicate, and Theorem 1 supplies context for the claimed threshold. Distinct questions about arbitrary pairs, all dimension-four triples and the general optimum have their own source coordinates.",
+  "source_digest": "36eec561482fe15ad7819ad5950b0f5b5f65be2ad0769d8870cf0f059a1efdde",
+  "target_id": "proposition"
+}
